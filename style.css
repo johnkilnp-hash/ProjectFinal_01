@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;700;900&display=swap');
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { font-family: 'Kanit', sans-serif; overflow: hidden; margin: 0; height: 100vh; }
+
+.screen {
+    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    position: absolute;
+    width: 100%; height: 100vh;
+    top: 0; left: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+
+.hidden-left { transform: translateX(-100%); }
+.hidden-right { transform: translateX(100%); }
+.active { transform: translateX(0); }
+
+/* ขวดโหล */
+.jar {
+    width: 180px; height: 280px;
+    border: 6px solid #1e293b;
+    border-bottom-left-radius: 50px; border-bottom-right-radius: 50px;
+    position: relative; background: #fff; overflow: hidden;
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+}
+
+.water-fill {
+    position: absolute; bottom: 0; width: 100%;
+    background: linear-gradient(to top, #fbbf24, #f59e0b);
+    transition: height 0.8s ease-out;
+}
+
+.target-line {
+    position: absolute; width: 100%; border-top: 4px dashed #ef4444; z-index: 10;
+}
+
+.target-line::after {
+    content: 'GOAL'; position: absolute; left: 5px; top: -22px;
+    font-size: 12px; color: #ef4444; font-weight: 900;
+}
+
+/* เอฟเฟกต์สั่น */
+.shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+}
+
+.item-used { opacity: 0.4; pointer-events: none; filter: grayscale(1); }
+.item-active-text { color: #9333ea !important; }

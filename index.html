@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Coin Jar Adventure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div id="start-screen" class="screen active bg-blue-600 text-white">
+        <h1 class="text-6xl font-black mb-4 tracking-tighter">COIN JAR</h1>
+        <p class="mb-10 text-blue-100 opacity-80">สะสมเหรียญให้ถึงเป้าหมายเพื่อชนะ!</p>
+        <button onclick="navTo('difficulty-screen')" class="bg-yellow-400 hover:bg-yellow-500 text-blue-900 px-14 py-5 rounded-full text-2xl font-bold shadow-2xl transition transform active:scale-90">เริ่มเล่น</button>
+    </div>
+
+    <div id="difficulty-screen" class="screen hidden-right bg-white p-6">
+        <h2 class="text-3xl font-black mb-8 text-blue-600 text-center">เลือกระดับความยาก</h2>
+        <div class="grid grid-cols-1 gap-4 w-full max-w-xs mx-auto">
+            <button onclick="startGame(0.4)" class="bg-green-400 p-5 rounded-2xl font-bold shadow-md hover:bg-green-500">ง่าย (40%)</button>
+            <button onclick="startGame(0.6)" class="bg-yellow-400 p-5 rounded-2xl font-bold shadow-md hover:bg-yellow-500">ปานกลาง (60%)</button>
+            <button onclick="startGame(0.8)" class="bg-orange-400 p-5 rounded-2xl font-bold shadow-md text-white hover:bg-orange-500">ยาก (80%)</button>
+            <button onclick="startGame(1.0)" class="bg-red-500 p-5 rounded-2xl font-bold shadow-md text-white hover:bg-red-600">ยากมาก (100%)</button>
+        </div>
+    </div>
+
+    <div id="jar-screen" class="screen hidden-right bg-blue-50 text-center">
+        <div class="jar mx-auto" id="main-jar">
+            <div id="target-line" class="target-line"></div>
+            <div id="jar-fill" class="water-fill"></div>
+        </div>
+        <div class="mt-6">
+            <p class="text-3xl font-black text-blue-900"><span id="current-percent">0</span>%</p>
+            <div id="status-msg" class="text-blue-500 font-bold h-6 mt-2 italic">เตรียมพบคำถาม...</div>
+        </div>
+    </div>
+
+    <div id="question-screen" class="screen hidden-right bg-white p-6">
+        <div class="w-full max-w-md bg-gray-50 border-4 border-blue-100 p-8 rounded-[2.5rem] shadow-xl text-center mx-auto">
+            <div class="flex justify-between items-center mb-6">
+                <div class="text-sm font-bold text-blue-400 uppercase">Q: <span id="q-number">1</span>/20</div>
+                <button id="item-btn" onclick="usePowerItem()" class="bg-purple-500 text-white px-3 py-1 rounded-lg text-xs font-bold shadow-sm active:scale-90 transition">✨ ไอเทม: โอกาส 100%</button>
+            </div>
+            <p id="question-text" class="text-2xl font-bold mb-10 text-gray-700 min-h-[100px] flex items-center justify-center">โหลดคำถาม...</p>
+            <div class="flex flex-col gap-4">
+                <button onclick="handleAnswer(true)" class="bg-blue-600 text-white py-5 rounded-2xl font-bold text-xl active:scale-95 transition">ลงทุน (Invest)</button>
+                <button onclick="handleAnswer(false)" class="bg-gray-400 text-white py-4 rounded-2xl font-bold text-lg active:scale-95 transition">ไม่ลงทุน (Pass)</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen hidden-right bg-white p-6 text-center">
+        <h1 id="result-title" class="text-6xl font-black mb-6"></h1>
+        <div class="jar mb-6 scale-90 mx-auto">
+            <div id="result-jar-fill" class="water-fill"></div>
+        </div>
+        <div id="result-detail" class="mb-10 text-lg"></div>
+        <button onclick="resetGame()" class="bg-blue-600 text-white px-14 py-5 rounded-full font-bold text-xl shadow-xl active:scale-95 transition">🔄 เริ่มใหม่อีกครั้ง</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
